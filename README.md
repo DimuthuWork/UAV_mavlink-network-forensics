@@ -6,7 +6,7 @@
 [![MAVLink](https://img.shields.io/badge/Protocol-MAVLink-green.svg)](https://mavlink.io/en/)
 [![Scapy](https://img.shields.io/badge/Packet_Analysis-Scapy-orange.svg)](https://scapy.net/)
 [![Machine Learning](https://img.shields.io/badge/ML-Random_Forest_%7C_XGBoost-yellow.svg)](https://scikit-learn.org/)
-[![License](https://img.shields.io/badge/License-MIT-lightgrey.svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-MIT-lightgrey.svg)](#-license)
 
 ## 📌 Project Overview
 
@@ -23,6 +23,15 @@ The system is designed to support the investigation and classification of three 
 - **Replay Attack (2):** Previously captured messages replayed into a communication stream.
 
 The project is developed as a cybersecurity research component for UAV communication analysis and digital forensics.
+
+## 🙋 My Contribution
+
+This repository is part of a four-member final year research project at SLIIT. My part is the detection module for **command injection** and **replay attacks**:
+
+- `ml/`: feature building, Random Forest / XGBoost training, and prediction.
+- `detector_app/`: standalone desktop app that checks exported CSV files for attacks.
+
+The PCAP-to-CSV reader that feeds this module is based on an existing project. See [Credits](#-credits).
 
 ## 🎯 Project Objectives
 
@@ -106,13 +115,11 @@ Model performance should be evaluated using a held-out test dataset that is sepa
 
 ### 5. Forensic Analysis and Reporting
 
-Depending on the implemented application functionality, the analysis workflow can support:
-
-- Reviewing packet-level predictions.
-- Identifying potential attack events.
-- Examining relevant timestamps and command information.
-- Reviewing file-level analysis results.
-- Exporting prediction data and investigation reports.
+- Review packet-level predictions.
+- Search attack events and filter the packets that belong to them.
+- Compare results across several CSV files.
+- Show the SHA-256 hash of the loaded capture file.
+- Export predictions and investigation reports.
 
 A model prediction is an analytical result, not definitive proof that an attack occurred. Findings should be interpreted alongside packet evidence, dataset labels, and other forensic information.
 
@@ -166,7 +173,7 @@ The workflow separates dataset preparation and model training from the subsequen
 | scikit-learn | Machine learning and evaluation |
 | XGBoost | Gradient-boosted classification |
 | imbalanced-learn | Optional SMOTE-based class balancing |
-| PyQt5 | Desktop graphical user interface, where used |
+| PyQt5 | Desktop graphical user interface |
 | Git and GitHub | Version control and source-code management |
 
 ## 💻 Installation
@@ -175,7 +182,7 @@ The workflow separates dataset preparation and model training from the subsequen
 
 Before starting, install:
 
-- Python compatible with the project's dependencies.
+- Python 3.
 - Git.
 - Visual Studio Code or another Python-compatible editor (optional).
 
@@ -197,27 +204,22 @@ python -m venv .venv
 .venv\Scripts\activate
 ```
 
+**Linux / macOS:**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
 If Windows cannot find Python, install Python and ensure it is available from the command line.
 
 ### 3. Install dependencies
-
-If the repository contains a complete and up-to-date `requirements.txt`, use:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-Otherwise, install the required packages individually:
-
-```bash
-python -m pip install scapy pymavlink pandas numpy scikit-learn xgboost imbalanced-learn PyQt5
-```
-
-The required packages depend on the application components you intend to run.
-
 ## ▶️ Running the Application
-
-The following commands should be used after confirming that the corresponding files exist in the repository.
 
 ### Launch the main application
 
@@ -225,22 +227,24 @@ The following commands should be used after confirming that the corresponding fi
 python main.py
 ```
 
-### Run the standalone ML detector, if included
+### Run the standalone ML detector
 
 ```bash
 python detector_app/main.py
 ```
 
-### Run automated tests, if the corresponding test files are present
+### Run the automated tests
 
 ```bash
 python test_pipeline.py
 python test_gui.py
 python -m unittest test_ml_pipeline
 python -m unittest test_csv_attack_check
+python -m unittest test_detector_app
+python -m unittest test_detector_ui
 ```
 
-Some graphical tests may require a desktop display or a supported headless configuration.
+On a machine without a display, set `QT_QPA_PLATFORM=offscreen` first.
 
 ### Typical analysis workflow
 
@@ -254,7 +258,9 @@ Some graphical tests may require a desktop display or a supported headless confi
 8. Submit an appropriate CSV file for prediction.
 9. Review the predictions and available evaluation or reporting outputs.
 
-**Input limitation:** If the detector accepts CSV files only, PCAP files must first be converted using the parsing component.
+**Input limitation:** The detector accepts CSV files only. Convert PCAP files with the main application first.
+
+**Sample data:** `normal_ml_features.csv` contains normal traffic only (label `0`). Training also needs labelled attack captures.
 
 ## 📊 Model Evaluation
 
@@ -278,7 +284,7 @@ For a fair evaluation:
 - Evaluate Normal, Injection, and Replay separately.
 - Report measured results rather than assumed performance values.
 
-Actual performance results should be added after running the evaluation on the selected dataset.
+Results on the project dataset have not been published here yet.
 
 ## 🔐 Security and Research Considerations
 
@@ -303,8 +309,6 @@ Potential improvements include:
 - Testing the system on previously unseen capture files.
 - Documenting reproducible experimental results.
 
-Only completed and tested capabilities should be described as implemented features in project demonstrations and research reports.
-
 ## 👨‍💻 Author
 
 **Ekanayaka E.M.D.B.**
@@ -315,9 +319,13 @@ Sri Lanka Institute of Information Technology (SLIIT)
 
 **GitHub:** [DimuthuWork](https://github.com/DimuthuWork)
 
+## 🤝 Credits
+
+The PCAP-to-CSV reader (`mavlink_core/` and `ui/`) is based on [Mavlink-Reader](https://github.com/LonathG/Mavlink-Reader) (SkyLink Analysis Pro) by Lonath Gunawardena, with changes made for this project.
+
 ## 📄 License
 
-This project declares an MIT License. Refer to the repository's `LICENSE` file for the applicable terms.
+MIT License.
 
 ---
 
